@@ -1,0 +1,121 @@
+<section class="p-6 md:w-1/2 mx-auto my-14 rounded-lg shadow-lg bg-white dark:bg-gray-800">
+  <form [formGroup]="changeForm" (ngSubmit)="onSubmit()" class="space-y-6">
+    <!-- Old Password -->
+    <div class="flex flex-col">
+      <label for="oldPassword" class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        Old Password
+      </label>
+      <input
+        type="password"
+        id="password"
+        formControlName="password"
+        class="block w-full rounded-md border-gray-300 text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-blue-500 focus:border-blue-500 p-2.5"
+        placeholder="Enter your old password"
+      />
+
+      @if(changeForm.get('password')?.errors && changeForm.get('password')?.touched){
+      <div
+        class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 mt-2"
+        role="alert"
+      >
+        @if (changeForm.get('password')?.errors?.['required']) {
+        <ul class="mt-2 ml-4 list-disc list-inside text-sm text-red-600">
+          <li>Old Password is required.</li>
+        </ul>
+        } @else if (changeForm.get('password')?.errors?.['pattern']) {
+        <ul class="mt-2 ml-4 list-disc list-inside text-sm text-red-600">
+          <li>
+            Old Password must be at least 8 characters long and include: one uppercase letter, one
+            lowercase letter, one number, and one special character.
+          </li>
+        </ul>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- New Password -->
+    <div class="flex flex-col">
+      <label for="newPassword" class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        New Password
+      </label>
+      <input
+        type="password"
+        id="newPassword"
+        formControlName="newPassword"
+        class="block w-full rounded-md border-gray-300 text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-blue-500 focus:border-blue-500 p-2.5"
+        placeholder="Enter new password"
+      />
+      @if(changeForm.get('newPassword')?.errors && changeForm.get('newPassword')?.touched){
+      <div
+        class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 mt-2"
+        role="alert"
+      >
+        @if (changeForm.get('newPassword')?.errors?.['required']) {
+        <ul class="mt-2 ml-4 list-disc list-inside text-sm text-red-600">
+          <li>New Password is required.</li>
+        </ul>
+        } @else if (changeForm.get('newPassword')?.errors?.['pattern']) {
+        <ul class="mt-2 ml-4 list-disc list-inside text-sm text-red-600">
+          <li>
+            New Password must be at least 8 characters long and include: one uppercase letter, one
+            lowercase letter, one number, and one special character.
+          </li>
+        </ul>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="flex flex-col">
+      <label
+        for="confirmPassword"
+        class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+      >
+        Confirm Password
+      </label>
+      <input
+        formControlName="confirmPassword"
+        type="password"
+        id="confirmPassword"
+        class="block w-full rounded-md border-gray-300 text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-blue-500 focus:border-blue-500 p-2.5"
+        placeholder="Confirm new password"
+      />
+
+      @if (changeForm.get('confirmPassword')?.touched && changeForm.get('confirmPassword')?.errors)
+      {
+      <div
+        class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 mt-2"
+        role="alert"
+      >
+        @if(changeForm.get('confirmPassword')?.touched && changeForm.errors?.['mismatch']){
+        <ul class="mt-2 ml-4 list-disc list-inside text-sm text-red-600">
+          <li>Passwords do not match.</li>
+        </ul>
+        } @else if (changeForm.get('confirmPassword')?.touched &&
+        changeForm.get('confirmPassword')?.errors?.['required']) {
+        <ul class="mt-2 ml-4 list-disc list-inside text-sm text-red-600">
+          <li>Confirm Password is required.</li>
+        </ul>
+        }
+      </div>
+      }
+    </div>
+
+    <button
+      type="submit"
+      class="w-full text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-md text-sm px-5 py-2.5 mt-4 focus:outline-none focus:ring-4 focus:ring-blue-300 cursor-pointer"
+    >
+      Reset Password
+    </button>
+  </form>
+  @if (errMsg) {
+  <div
+    class="flex p-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 mt-4"
+    role="alert"
+  >
+    <span class="font-medium">Error:</span> {{ errMsg }}
+  </div>
+  }
+</section>

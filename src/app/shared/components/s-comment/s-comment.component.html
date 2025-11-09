@@ -1,0 +1,22 @@
+<section>
+  <div class="flex space-x-2 items-center mb-4">
+    <div>
+      <img
+        [src]="
+          comment().commentCreator.photo.includes('undefined')
+            ? '/images/profile.png'
+            : comment().commentCreator.photo
+        "
+        alt="comment.user.name"
+        class="size-8"
+      />
+    </div>
+    <div>
+      <h4 class="text-lg leading-3">{{ comment().commentCreator.name }}</h4>
+      <span class="text-sm text-gray-500">{{ comment().createdAt | date : 'short' }}</span>
+    </div>
+  </div>
+  <div class="my-3">
+    <p>{{ comment().content }}</p>
+  </div>
+</section>
