@@ -24,4 +24,12 @@ export class PostsService {
   getSinglePost(postId: string | null): Observable<any> {
     return this.httpClient.get(environment.baseUrl + `posts/${postId}`);
   }
+
+  updatePost(postId: string | null, data: object): Observable<any> {
+    return this.httpClient.put(environment.baseUrl + `posts/${postId}`, data);
+  }
+
+  deletePost(postId: string | null): Observable<any> {
+    return this.httpClient.delete(environment.baseUrl + `posts/${postId}`);
+  }
 }

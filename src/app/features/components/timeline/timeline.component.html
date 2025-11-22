@@ -2,5 +2,6 @@
 
 @for (post of allPosts(); track post._id) {
 <app-s-post [post]="post"></app-s-post>
-
+} @if (loading){
+<div class="loading">Loading more posts...</div>
 }

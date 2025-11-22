@@ -1,15 +1,17 @@
 <section class="bg-white md:w-[40%] mx-auto rounded-md shadow p-6 my-4">
   <div>
-    <div class="flex space-x-2 items-center mb-4">
-      <div>
-        <img [src]="post().user.photo" alt="post().user.name" class="size-10" />
-      </div>
-      <div>
-        <h3 class="text-xl leading-3">{{ post().user.name }}</h3>
-        <span class="text-sm text-gray-500">{{ post().createdAt | date : 'short' }}</span>
+    <div class="flex justify-between">
+      <div class="flex space-x-2 items-center mb-4">
+        <div>
+          <img [src]="post().user.photo" alt="post().user.name" class="size-10" />
+        </div>
+        <div>
+          <h3 class="text-xl leading-3">{{ post().user.name }}</h3>
+          <span class="text-sm text-gray-500">{{ post().createdAt | date : 'short' }}</span>
+        </div>
       </div>
     </div>
-    <div [routerLink]="['/details', post().id]" class="mb-4 cursor-pointer">
+    <div [routerLink]="['/details', post()._id]" class="mb-4 cursor-pointer">
       @if (post().body) {
       <p class="mb-4">{{ post().body }}</p>
       } @if (post().image) {

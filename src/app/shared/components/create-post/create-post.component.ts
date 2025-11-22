@@ -30,7 +30,7 @@ export class CreatePostComponent implements OnInit {
   content: FormControl = new FormControl('', [Validators.required, Validators.maxLength(500)]);
 
   Userdata: WritableSignal<Userdata> = signal({} as Userdata);
-  formdata: FormData = new FormData();
+  formdata: WritableSignal<FormData | null> = signal(null);
   ngOnInit(): void {
     initFlowbite();
     this.getUserData();
@@ -62,26 +62,30 @@ export class CreatePostComponent implements OnInit {
   onSubmit(e: Event): void {
     e.preventDefault();
     if (this.content.valid) {
-      this.formdata.append('body', this.content.value);
+      const fd = new FormData();
+      fd.append('body', this.content.value);
       if (this.saveFile()) {
-        this.formdata.append('image', this.saveFile());
+        fd.append('image', this.saveFile());
       }
+
+      this.formdata.set(fd);
+
+      this.postService.createPost(fd).subscribe({
+        next: (res) => {
+          if (res.message === 'success') {
+            // close modal
+            new Modal(this.modal()?.nativeElement).hide();
+            // get posts function
+            this.postService.getAllPosts();
+          }
+          this.content.reset();
+          this.saveFile.set('');
+          this.errMsg.set('');
+        },
+        error: (error) => {
+          this.errMsg.set(error.error);
+        },
+      });
     }
-    this.postService.createPost(this.formdata).subscribe({
-      next: (res) => {
-        if (res.message === 'success') {
-          //close modal
-          new Modal(this.modal()?.nativeElement).hide();
-          //getpostsfunction
-          this.postService.getAllPosts();
-        }
-        this.content.reset();
-        this.saveFile.set('');
-        this.errMsg.set('');
-      },
-      error: (error) => {
-        this.errMsg.set(error.error);
-      },
-    });
   }
 }
